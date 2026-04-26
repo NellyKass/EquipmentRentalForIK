@@ -1,0 +1,46 @@
+﻿@model EquipmentRental.Models.RentalRequest.RentalRequestFormDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли за заявка";
+}
+
+<div>
+    <h4>Заявка #@Model.Id</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Потребител:</dt>
+        <dd class="col-sm-9">@Model.UserFullName</dd>
+
+        <dt class="col-sm-3">Период:</dt>
+        <dd class="col-sm-9">@Model.StartDate.ToShortDateString() - @Model.EndDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Статус:</dt>
+        <dd class="col-sm-9"><strong>@Model.Status</strong></dd>
+
+        <dt class="col-sm-3">Коментар:</dt>
+        <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Comment) ? "Няма коментар" : Model.Comment)</dd>
+    </dl>
+
+    <h5>Заявено оборудване:</h5>
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Артикул</th>
+                <th>Количество</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.EquipmentName</td>
+                    <td>@item.RequestedQuantity бр.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Назад към списъка</a>
+</div>

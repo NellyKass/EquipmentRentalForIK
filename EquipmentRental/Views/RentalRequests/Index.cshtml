@@ -1,0 +1,61 @@
+﻿@* @model IEnumerable<EquipmentRental.Data.Models.RentalRequestItem> *@
+
+@model EquipmentRental.Models.RentalRequest.RentalRequestFormIndexViewModel
+
+@{
+    ViewData["Title"] = "Заявки за наем";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Нова заявка</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Потребител</th>
+            <th>Начална дата</th>
+            <th>Крайна дата</th>
+            <th>Статус</th>
+            <th>Коментар</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Requests)
+        {
+            <tr>
+                <td>@item.User.UserName</td>
+                <td>@item.StartDate.ToShortDateString()</td>
+                <td>@item.EndDate.ToShortDateString()</td>
+                <td>
+                    @{
+                        var badgeClass = item.Status switch
+                        {
+                            "Одобрена" => "bg-success",
+                            "Отказана" => "bg-danger",
+                            _ => "bg-warning text-dark"
+                        };
+                    }
+                    <span class="badge @badgeClass">@item.Status</span>
+                </td>
+                <td>@item.Comment</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Детайли</a>
+                    
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Статус</a>
+                    }
+                    
+                    @if (item.Status == "В изчакване")
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Изтрий</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>    

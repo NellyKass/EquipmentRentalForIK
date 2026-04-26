@@ -1,0 +1,46 @@
+﻿@model EquipmentRental.Models.User.UserFormDeleteViewModel
+
+@{
+    ViewData["Title"] = "Изтриване на потребител";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Потвърждение за изтриване</h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Сигурни ли сте, че искате да изтриете този акаунт?</p>
+                    
+                    <dl class="row mt-4">
+                        <dt class="col-sm-5 text-muted">ID на потребител:</dt>
+                        <dd class="col-sm-7 fw-bold">@Model.Id</dd>
+
+                        <dt class="col-sm-5 text-muted">Потребителско име:</dt>
+                        <dd class="col-sm-7">@Model.UserName</dd>
+
+                        <dt class="col-sm-5 text-muted">Име и фамилия:</dt>
+                        <dd class="col-sm-7">@Model.FullName</dd>
+                    </dl>
+
+                    <div class="alert alert-warning small mt-3">
+                        <strong>Внимание:</strong> Това действие е необратимо. Потребителят ще загуби достъп до всички свои заявки за наем.
+                    </div>
+                </div>
+                <div class="card-footer bg-light d-flex justify-content-between">
+                    <form asp-action="Delete" method="post">
+                        @* Скрито поле за ID, за да знае контролерът кого да изтрие *@
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash-alt"></i> Изтрий окончателно
+                        </button>
+                    </form>
+                    <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

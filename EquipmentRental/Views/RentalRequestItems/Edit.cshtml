@@ -1,0 +1,29 @@
+﻿@model EquipmentRental.Models.RentalRequestItem.RentalRequestItemFormEditViewModel
+
+@{
+    ViewData["Title"] = "Редактиране на количество";
+}
+
+<h4>@ViewData["Title"] за @Model.EquipmentName</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="RequestedQuantity" class="control-label">Количество</label>
+                <input asp-for="RequestedQuantity" type="number" class="form-control" />
+                <span asp-validation-for="RequestedQuantity" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Запази</button>
+                <a asp-action="Index" asp-route-requestId="@Model.Id" class="btn btn-secondary">Отказ</a>
+            </div>
+        </form>
+    </div>
+</div>

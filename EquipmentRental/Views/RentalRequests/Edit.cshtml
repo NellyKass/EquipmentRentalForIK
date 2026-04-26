@@ -1,0 +1,31 @@
+﻿@model EquipmentRental.Models.RentalRequest.RentalRequestFormEditViewModel
+
+@{
+    ViewData["Title"] = "Обработка на заявка";
+}
+
+<h3>@ViewData["Title"] (ID: @Model.Id)</h3>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-4">
+                <label asp-for="Status" class="control-label">Промяна на статус</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="В изчакване">В изчакване</option>
+                    <option value="Одобрена">Одобрена</option>
+                    <option value="Отказана">Отказана</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Обнови</button>
+                <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+﻿@model EquipmentRental.Models.RentalRequestItem.RentalRequestItemFormDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли за нает артикул";
+}
+
+<div class="card" style="width: 18rem;">
+    @if (!string.IsNullOrEmpty(Model.EquipmentImageUrl))
+    {
+        <img src="@Model.EquipmentImageUrl" class="card-img-top" alt="@Model.EquipmentName">
+    }
+    <div class="card-body">
+        <h5 class="card-title">@Model.EquipmentName</h5>
+        <p class="card-text">Заявено количество: <strong>@Model.RequestedQuantity бр.</strong></p>
+        <a asp-action="Index" asp-route-requestId="@Model.Id" class="btn btn-primary">Назад към списъка</a>
+    </div>
+</div>

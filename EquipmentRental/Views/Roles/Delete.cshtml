@@ -1,0 +1,18 @@
+﻿@model EquipmentRental.Models.Role.RoleFormDeleteViewModel
+
+@{
+    ViewData["Title"] = "Изтриване на роля";
+}
+
+<h3 class="text-danger">Изтриване на роля "@Model.Name"?</h3>
+<hr />
+
+<div class="alert alert-danger">
+    <strong>Внимание!</strong> Изтриването на роля може да доведе до проблеми с достъпа на потребителите, които са свързани с нея.
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Потвърждавам изтриването</button>
+    <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+</form>

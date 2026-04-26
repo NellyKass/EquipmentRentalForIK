@@ -1,0 +1,31 @@
+﻿@model EquipmentRental.Data.Models.EquipmentItem
+@* @model EquipmentRental.Models.EquipmentItem.EquipmentItemFormDetailsViewModel *@
+@{
+    ViewData["Title"] = "Детайли";
+}
+
+<div>
+    <h4>Техника: @Model.Name</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Описание</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+
+        <dt class="col-sm-3">Наличност</dt>
+        <dd class="col-sm-9">@Model.Quantity бр.</dd>
+
+        <dt class="col-sm-3">Състояние</dt>
+        <dd class="col-sm-9">@Model.Condition</dd>
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <dt class="col-sm-3">Снимка</dt>
+            <dd class="col-sm-9">
+                <img src="@Model.ImageUrl" style="max-width:300px;" />
+            </dd>
+        }
+    </dl>
+</div>
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</div>

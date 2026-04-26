@@ -1,0 +1,22 @@
+﻿@model EquipmentRental.Models.Role.RoleFormDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли за роля";
+}
+
+<div>
+    <h4>Роля: @Model.Name</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">ID на ролята:</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+        
+        <dt class="col-sm-3">Брой потребители:</dt>
+        <dd class="col-sm-9">@(Model.Users?.Count ?? 0) души</dd>
+    </dl>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редактирай</a>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</div>

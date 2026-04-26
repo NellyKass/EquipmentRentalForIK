@@ -1,0 +1,19 @@
+﻿@model EquipmentRental.Models.User.UserFormDetailsViewModel
+
+<div>
+    <h4>Детайли за потребител</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Потребителско име</dt>
+        <dd class="col-sm-9">@Model.UserName</dd>
+
+        <dt class="col-sm-3">Имейл</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3">Име</dt>
+        <dd class="col-sm-9">@Model.FirstName @Model.LastName</dd>
+
+        <dt class="col-sm-3">Роля</dt>
+        <dd class="col-sm-9">@Model.RoleName</dd>
+    </dl>
+</div>

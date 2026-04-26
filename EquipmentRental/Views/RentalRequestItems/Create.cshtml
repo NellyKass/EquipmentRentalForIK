@@ -1,0 +1,44 @@
+﻿@model EquipmentRental.Models.RentalRequestItem.RentalRequestItemFormCreateViewModel
+
+@{
+    ViewData["Title"] = "Добавяне на техника към заявка";
+}
+
+<h3>@ViewData["Title"] #@Model.RentalRequestId</h3>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <input type="hidden" asp-for="RentalRequestId" />
+
+            <div class="form-group mb-3">
+                <label asp-for="EquipmentItemId" class="control-label">Избери оборудване</label>
+                <select asp-for="EquipmentItemId" class="form-select"
+                        asp-items="@(new SelectList(ViewBag.Equipment, "Id", "Name"))">
+                    <option value="">-- Избери от списъка --</option>
+                </select>
+                <span asp-validation-for="EquipmentItemId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="RequestedQuantity" class="control-label">Количество</label>
+                <input asp-for="RequestedQuantity" type="number" class="form-control" />
+                <span asp-validation-for="RequestedQuantity" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-success">Добави</button>
+                <a asp-action="Index" asp-route-requestId="@Model.RentalRequestId" class="btn btn-secondary">Отказ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

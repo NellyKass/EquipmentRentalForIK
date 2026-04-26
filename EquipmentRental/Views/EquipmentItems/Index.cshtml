@@ -1,0 +1,58 @@
+﻿@model EquipmentRental.Models.EquipmentItem.EquipmentItemFormIndexViewModel
+
+@{
+    ViewData["Title"] = "Каталог техника";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <form asp-action="Index" method="get" class="d-flex">
+            <input type="text" name="searchString" value="@Model.SearchString" class="form-control me-2" placeholder="Търси по име..." />
+            <button type="submit" class="btn btn-outline-primary">Търси</button>
+        </form>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-6 text-end">
+            <a asp-action="Create" class="btn btn-success">Добави нова техника</a>
+        </div>
+    }
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Снимка</th>
+            <th>Име</th>
+            <th>Налично количество</th>
+            <th>Състояние</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" alt="@item.Name" style="width:60px; height:auto;" />
+                    }
+                </td>
+                <td>@item.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.Condition</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Детайли</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Редактирай</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Изтрий</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
